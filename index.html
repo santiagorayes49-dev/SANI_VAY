@@ -32,6 +32,36 @@ section{padding:90px 0;border-top:1px solid var(--line)}.section-head{display:fl
 footer{padding:35px 0 50px;color:#7f8978;font-size:11px;letter-spacing:.12em;display:flex;justify-content:space-between;gap:20px}
 @media(max-width:760px){nav{display:none;position:absolute;top:75px;left:0;right:0;background:#0d110c;padding:22px;flex-direction:column;border:1px solid var(--line)}nav.open{display:flex}.menu{display:block}.hero{grid-template-columns:1fr;padding:75px 0 65px;min-height:auto}.visual{height:360px}.photo-placeholder{height:330px;width:250px}.scroll{display:none}.about-grid{grid-template-columns:1fr}.gallery{grid-template-columns:1fr 1fr}.tile{min-height:210px}.facts{grid-template-columns:1fr}.section-head{display:block}.section-head p{margin-top:15px}section{padding:65px 0}footer{flex-direction:column}}
 @media(max-width:420px){.gallery{grid-template-columns:1fr}.tile{min-height:190px}.wrap{width:calc(100% - 30px)}}
+  .gallery .tile {
+    position: relative;
+    overflow: hidden;
+}
+
+.gallery .tile img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    z-index: 0;
+}
+
+.gallery .tile::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+        transparent,
+        rgba(0, 0, 0, 0.7)
+    );
+    z-index: 1;
+}
+
+.gallery .tile span,
+.gallery .tile strong {
+    position: relative;
+    z-index: 2;
+}
 </style>
 </head>
 <body>
@@ -57,14 +87,27 @@ footer{padding:35px 0 50px;color:#7f8978;font-size:11px;letter-spacing:.12em;dis
   <div class="about-grid">
     <article class="panel"><h3>Привет, я SANI_VAY.</h3><p>Я занимаюсь творчеством, музыкой и созданием собственного медиаобраза. Люблю экспериментировать, пробовать новое и превращать идеи в проекты.</p></article>
     <article class="panel"><h3>Мой мир — мои правила.</h3><p>Здесь собраны мои интересы, визуальный стиль, фотографии и небольшие детали, которые помогают узнать меня ближе.</p><div><span class="tag">MUSIC</span><span class="tag">CREATIVE</span><span class="tag">MEDIA</span></div></article>
-  </div>
-</section>
-<section id="style">
-  <div class="section-head"><div><div class="kicker">02 / VISUAL DIARY</div><h2>MY STYLE.</h2></div><p>Галерея образов и моментов. Пока здесь демонстрационные карточки — замени их своими фотографиями.</p></div>
-  <div class="gallery">
-    <div class="tile"><span>01</span><strong>DAILY LOOK</strong></div>
-    <div class="tile"><span>02</span><strong>STREET STYLE</strong></div>
-    <div class="tile"><span>03</span><strong>ON CAMERA</strong></div>
+<div class="gallery">
+
+    <div class="tile">
+        <img src="photo_2026-12-06_23-47-37.jpg" alt="Daily Look">
+        <span>01</span>
+        <strong>DAILY LOOK</strong>
+    </div>
+
+    <div class="tile">
+        <img src="photo_2026-12-14_01-28-50 (2).jpg" alt="Street Style">
+        <span>02</span>
+        <strong>STREET STYLE</strong>
+    </div>
+
+    <div class="tile">
+        <img src="photo_2026-12-14_01-28-50 (3).jpg" alt="On Camera">
+        <span>03</span>
+        <strong>ON CAMERA</strong>
+    </div>
+
+</div>
   </div>
 </section>
 <section id="facts">

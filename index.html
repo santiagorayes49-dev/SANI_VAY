@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#090b09">
+<title>SANI_VAY — Enter My World</title>
+<style>
+:root{--bg:#090b09;--panel:#111511;--lime:#b7ff3c;--muted:#a0a89a;--white:#f4f7ef;--line:rgba(183,255,60,.18)}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--white);font-family:Inter,Arial,sans-serif;overflow-x:hidden}
+body:before{content:"";position:fixed;inset:-20%;pointer-events:none;z-index:-1;background:radial-gradient(ellipse at 18% 28%,rgba(105,150,43,.12),transparent 35%),radial-gradient(ellipse at 82% 72%,rgba(91,130,38,.10),transparent 30%);animation:ambient 12s ease-in-out infinite alternate}
+@keyframes ambient{to{transform:translate3d(2%,-2%,0) scale(1.05);filter:hue-rotate(15deg)}}
+a{color:inherit;text-decoration:none}.wrap{width:min(1120px,calc(100% - 40px));margin:auto}
+header{height:76px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line);position:relative;z-index:5}
+.logo{font-weight:950;letter-spacing:.13em}.logo span{color:var(--lime)}nav{display:flex;gap:26px;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:#c5cbbf}nav a:hover{color:var(--lime)}
+.menu{display:none;background:none;border:1px solid var(--line);color:var(--lime);padding:9px 12px;border-radius:8px}
+.hero{min-height:690px;display:grid;grid-template-columns:1.05fr .95fr;align-items:center;gap:30px;position:relative;padding:70px 0}
+.eyebrow{color:var(--lime);font-size:11px;letter-spacing:.28em;font-weight:800}.hero h1{font-size:clamp(64px,11vw,132px);line-height:.83;letter-spacing:-.08em;margin:24px 0 22px;font-weight:950}.hero h1 span{color:var(--lime);display:block}.lead{max-width:470px;color:#b8c0b1;line-height:1.7;font-size:16px}
+.actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:30px}.btn{border:1px solid var(--lime);padding:14px 20px;border-radius:3px;font-size:11px;letter-spacing:.14em;font-weight:900;text-transform:uppercase;transition:.2s;display:inline-block}.btn.primary{background:var(--lime);color:#10140b}.btn:hover{transform:translateY(-3px);box-shadow:0 10px 35px #b7ff3c25}.btn.secondary{color:var(--lime)}
+.visual{height:470px;position:relative;display:grid;place-items:center;isolation:isolate}.visual:before,.visual:after{content:"";position:absolute;border-radius:50%;filter:blur(35px);z-index:-1}.visual:before{width:280px;height:340px;background:#a5ef3a25;animation:smoke 8s ease-in-out infinite alternate}.visual:after{width:220px;height:250px;background:#d9ff9b18;transform:translate(80px,50px);animation:smoke 11s ease-in-out infinite alternate-reverse}
+@keyframes smoke{to{transform:translate(-35px,-25px) scale(1.25);opacity:.45}}
+.photo-placeholder{width:min(340px,78%);height:420px;border:1px solid #b7ff3c55;background:linear-gradient(145deg,#222b1d,#10130f 55%,#28331c);display:flex;flex-direction:column;justify-content:space-between;padding:20px;position:relative;overflow:hidden;box-shadow:0 20px 90px #000}
+.photo-placeholder:before{content:"";position:absolute;inset:-50%;background:repeating-linear-gradient(120deg,transparent 0 18px,#b7ff3c08 19px 21px);transform:rotate(15deg)}
+.photo-placeholder .big{font-size:clamp(60px,9vw,100px);font-weight:950;letter-spacing:-.1em;color:#d6ff9a;opacity:.9;align-self:center;text-shadow:0 0 40px #b7ff3c44}
+.photo-placeholder small{color:#d5e5c4;letter-spacing:.2em;font-size:10px}
+.scroll{position:absolute;bottom:22px;left:0;color:#7e8877;font-size:10px;letter-spacing:.25em}
+section{padding:90px 0;border-top:1px solid var(--line)}.section-head{display:flex;align-items:end;justify-content:space-between;gap:20px;margin-bottom:34px}.kicker{color:var(--lime);font-size:10px;letter-spacing:.25em;font-weight:800}.section-head h2{font-size:clamp(34px,6vw,64px);letter-spacing:-.06em;margin:10px 0 0}.section-head p{max-width:360px;color:var(--muted);font-size:13px;line-height:1.7}
+.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}.panel{background:linear-gradient(145deg,#151b13,#0d100d);border:1px solid var(--line);padding:28px;min-height:190px}.panel h3{margin:0 0 12px;font-size:20px}.panel p{color:#aeb8a5;line-height:1.75;font-size:14px;margin:0}.tag{display:inline-block;color:var(--lime);border:1px solid var(--line);padding:7px 10px;font-size:10px;letter-spacing:.13em;margin:7px 5px 0 0}
+.gallery{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.tile{min-height:270px;border:1px solid var(--line);background:linear-gradient(145deg,#27321d,#111510 70%);position:relative;overflow:hidden;display:flex;align-items:end;padding:18px;transition:.25s}.tile:hover{transform:translateY(-5px);border-color:#b7ff3c88}.tile:before{content:"";position:absolute;width:170px;height:220px;border-radius:50%;background:#b7ff3c15;filter:blur(35px);top:10%;left:25%}.tile strong{position:relative;font-size:14px;letter-spacing:.15em}.tile span{position:absolute;right:16px;top:16px;color:#b7ff3c;font-size:10px}
+.facts{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.fact{border-top:2px solid var(--lime);padding:20px 8px 10px}.fact b{font-size:34px;color:var(--lime);display:block;margin-bottom:10px}.fact p{font-size:13px;line-height:1.6;color:#aeb8a5}
+.quizbox{background:#101510;border:1px solid var(--line);padding:clamp(22px,5vw,44px);max-width:760px}.quizbox h3{font-size:26px;margin:0 0 8px}.quizbox>p{color:var(--muted);font-size:13px}.progress{height:3px;background:#293124;margin:24px 0}.progress span{height:100%;display:block;background:var(--lime);width:0;transition:.3s}.question{font-size:20px;font-weight:800;margin:20px 0}.answers{display:grid;gap:10px}.answer{background:#171e15;color:#eaf2e2;border:1px solid #34412c;padding:14px;text-align:left;cursor:pointer;font:inherit;font-size:13px}.answer:hover,.answer.selected{border-color:var(--lime);color:var(--lime)}.quiz-actions{display:flex;justify-content:space-between;align-items:center;margin-top:22px}.quiz-actions button{cursor:pointer}.result{font-size:18px;line-height:1.6;color:var(--lime);margin-top:20px}
+footer{padding:35px 0 50px;color:#7f8978;font-size:11px;letter-spacing:.12em;display:flex;justify-content:space-between;gap:20px}
+@media(max-width:760px){nav{display:none;position:absolute;top:75px;left:0;right:0;background:#0d110c;padding:22px;flex-direction:column;border:1px solid var(--line)}nav.open{display:flex}.menu{display:block}.hero{grid-template-columns:1fr;padding:75px 0 65px;min-height:auto}.visual{height:360px}.photo-placeholder{height:330px;width:250px}.scroll{display:none}.about-grid{grid-template-columns:1fr}.gallery{grid-template-columns:1fr 1fr}.tile{min-height:210px}.facts{grid-template-columns:1fr}.section-head{display:block}.section-head p{margin-top:15px}section{padding:65px 0}footer{flex-direction:column}}
+@media(max-width:420px){.gallery{grid-template-columns:1fr}.tile{min-height:190px}.wrap{width:calc(100% - 30px)}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <a class="logo" href="#top">SANI<span>_</span>VAY</a>
+  <nav id="nav"><a href="#about">Обо мне</a><a href="#style">Стиль</a><a href="#facts">Факты</a><a href="#quiz">Тест</a></nav>
+  <button class="menu" id="menu" aria-label="Открыть меню">MENU</button>
+</header>
+<main id="top">
+<section class="hero" style="border:0">
+  <div>
+    <div class="eyebrow">PERSONAL SPACE / 001</div>
+    <h1>ENTER<span>MY WORLD.</span></h1>
+    <p class="lead">Это моя территория. Музыка, стиль, идеи и моменты, из которых складывается моя история. Добро пожаловать.</p>
+    <div class="actions"><a class="btn primary" href="#about">ПОЗНАКОМИТЬСЯ ↗</a><a class="btn secondary" href="#quiz">ПРОВЕРИТЬ СЕБЯ</a></div>
+  </div>
+  <div class="visual"><div class="photo-placeholder"><small>THE WORLD OF SANI_VAY</small><div class="big">SV.</div><small>NO LABELS. JUST ME.</small></div></div>
+  <div class="scroll">SCROLL TO EXPLORE ↓</div>
+</section>
+<section id="about">
+  <div class="section-head"><div><div class="kicker">01 / INTRODUCTION</div><h2>КТО Я?</h2></div><p>Немного обо мне — без длинных биографий и лишнего официоза.</p></div>
+  <div class="about-grid">
+    <article class="panel"><h3>Привет, я SANI_VAY.</h3><p>Я занимаюсь творчеством, музыкой и созданием собственного медиаобраза. Люблю экспериментировать, пробовать новое и превращать идеи в проекты.</p></article>
+    <article class="panel"><h3>Мой мир — мои правила.</h3><p>Здесь собраны мои интересы, визуальный стиль, фотографии и небольшие детали, которые помогают узнать меня ближе.</p><div><span class="tag">MUSIC</span><span class="tag">CREATIVE</span><span class="tag">MEDIA</span></div></article>
+  </div>
+</section>
+<section id="style">
+  <div class="section-head"><div><div class="kicker">02 / VISUAL DIARY</div><h2>MY STYLE.</h2></div><p>Галерея образов и моментов. Пока здесь демонстрационные карточки — замени их своими фотографиями.</p></div>
+  <div class="gallery">
+    <div class="tile"><span>01</span><strong>DAILY LOOK</strong></div>
+    <div class="tile"><span>02</span><strong>STREET STYLE</strong></div>
+    <div class="tile"><span>03</span><strong>ON CAMERA</strong></div>
+  </div>
+</section>
+<section id="facts">
+  <div class="section-head"><div><div class="kicker">03 / QUICK FACTS</div><h2>НЕСКОЛЬКО ФАКТОВ.</h2></div><p>Короткие штрихи к портрету. Эти карточки можно дополнить своими фактами.</p></div>
+  <div class="facts">
+    <div class="fact"><b>01</b><p>Музыка — одна из главных творческих площадок SANI_VAY.</p></div>
+    <div class="fact"><b>02</b><p>Интересуюсь медиа, журналистикой и созданием контента.</p></div>
+    <div class="fact"><b>03</b><p>Люблю визуальные эксперименты и необычные идеи.</p></div>
+  </div>
+</section>
+<section id="quiz">
+  <div class="section-head"><div><div class="kicker">04 / INTERACTIVE</div><h2>НАСKОЛЬКО ТЫ МЕНЯ ЗНАЕШЬ?</h2></div><p>Небольшой тест для друзей. Выбери ответы и узнай свой результат.</p></div>
+  <div class="quizbox">
+    <h3>THE SANI_VAY QUIZ</h3><p>5 вопросов · один правильный ответ в каждом</p>
+    <div class="progress"><span id="bar"></span></div>
+    <div id="quizArea"><div class="question" id="question">Готов проверить, насколько хорошо ты знаешь SANI_VAY?</div><div class="answers" id="answers"><button class="answer" onclick="startQuiz()">НАЧАТЬ ТЕСТ ↗</button></div></div>
+    <div class="quiz-actions"><span id="counter" style="color:#87917e;font-size:11px">READY?</span><button class="btn secondary" id="next" style="display:none" onclick="nextQuestion()">ДАЛЕЕ →</button></div>
+    <div class="result" id="result"></div>
+  </div>
+</section>
+</main>
+<footer><span>© 2026 SANI_VAY</span><span>MADE TO BE DIFFERENT.</span><a href="#top">BACK TO TOP ↑</a></footer>
+</div>
+<script>
+const questions=[
+ {q:"Как называется мой творческий псевдоним?",a:["SANI_VAY","SANI_BOY","VAY_SANI","SV_MUSIC"],c:0},
+ {q:"Какая сфера занимает важное место в моих творческих проектах?",a:["Кулинария","Музыка","Автоспорт","Садоводство"],c:1},
+ {q:"Что мне также интересно помимо музыки?",a:["Журналистика и медиа","Морская биология","Археология динозавров","Пилотирование"],c:0},
+ {q:"Какой стиль у этого сайта?",a:["Светлый минимализм","Ретро-пастель","Тёмный с лаймовыми акцентами","Классический синий"],c:2},
+ {q:"Что можно найти на этом сайте?",a:["Только расписание","Только новости погоды","Только магазин","Фото, факты и тест обо мне"],c:3}
+];
+let index=0,score=0,chosen=null,started=false;
+function startQuiz(){started=true;index=0;score=0;renderQuestion()}
+function renderQuestion(){chosen=null;document.getElementById("result").textContent="";document.getElementById("next").style.display="none";document.getElementById("counter").textContent=`ВОПРОС ${index+1} / ${questions.length}`;document.getElementById("bar").style.width=(index/questions.length*100)+"%";document.getElementById("question").textContent=questions[index].q;const box=document.getElementById("answers");box.innerHTML="";questions[index].a.forEach((v,i)=>{const b=document.createElement("button");b.className="answer";b.textContent=v;b.onclick=()=>{chosen=i;document.querySelectorAll(".answer").forEach(x=>x.classList.remove("selected"));b.classList.add("selected");document.getElementById("next").style.display="inline-block"};box.appendChild(b)})}
+function nextQuestion(){if(chosen===null)return;if(chosen===questions[index].c)score++;index++;if(index<questions.length){renderQuestion()}else{document.getElementById("bar").style.width="100%";document.getElementById("question").textContent="ТЕСТ ЗАВЕРШЁН!";document.getElementById("answers").innerHTML="";document.getElementById("next").style.display="none";document.getElementById("counter").textContent="YOUR RESULT";let msg=score===5?"Ты знаешь меня на отлично. Легенда!":score>=3?"Неплохо! Ты уже кое-что обо мне знаешь.":"Похоже, нам есть что обсудить. Загляни в разделы сайта!";document.getElementById("result").innerHTML=`${score} / ${questions.length}<br>${msg}<br><button class="btn secondary" style="margin-top:18px" onclick="startQuiz()">ПРОЙТИ ЕЩЁ РАЗ ↻</button>`}}
+document.getElementById("menu").addEventListener("click",()=>document.getElementById("nav").classList.toggle("open"));
+document.querySelectorAll("nav a").forEach(a=>a.addEventListener("click",()=>document.getElementById("nav").classList.remove("open")));
+</script>
+</body>
+</html>
